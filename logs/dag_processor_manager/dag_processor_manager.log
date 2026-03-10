@@ -1,0 +1,25 @@
+[2026-03-10T08:34:28.765+0000] {manager.py:470} INFO - Processing files using up to 2 processes at a time 
+[2026-03-10T08:34:28.767+0000] {manager.py:471} INFO - Process each file at most once every 30 seconds
+[2026-03-10T08:34:28.768+0000] {manager.py:472} INFO - Checking for new files in /opt/airflow/dags every 300 seconds
+[2026-03-10T08:34:28.770+0000] {manager.py:737} INFO - Searching for files in /opt/airflow/dags
+[2026-03-10T08:34:28.776+0000] {manager.py:740} INFO - There are 0 files in /opt/airflow/dags
+[2026-03-10T08:39:28.947+0000] {manager.py:737} INFO - Searching for files in /opt/airflow/dags
+[2026-03-10T08:39:28.969+0000] {manager.py:740} INFO - There are 0 files in /opt/airflow/dags
+[2026-03-10T08:44:29.548+0000] {manager.py:737} INFO - Searching for files in /opt/airflow/dags
+[2026-03-10T08:44:29.564+0000] {manager.py:740} INFO - There are 0 files in /opt/airflow/dags
+[2026-03-10T08:49:30.180+0000] {manager.py:737} INFO - Searching for files in /opt/airflow/dags
+[2026-03-10T08:49:30.203+0000] {manager.py:740} INFO - There are 0 files in /opt/airflow/dags
+[2026-03-10T08:54:30.932+0000] {manager.py:737} INFO - Searching for files in /opt/airflow/dags
+[2026-03-10T08:54:30.943+0000] {manager.py:740} INFO - There are 0 files in /opt/airflow/dags
+[2026-03-10T08:59:30.996+0000] {manager.py:737} INFO - Searching for files in /opt/airflow/dags
+[2026-03-10T08:59:31.002+0000] {manager.py:740} INFO - There are 0 files in /opt/airflow/dags
+[2026-03-10T09:04:31.445+0000] {manager.py:737} INFO - Searching for files in /opt/airflow/dags
+[2026-03-10T09:04:31.451+0000] {manager.py:740} INFO - There are 0 files in /opt/airflow/dags
+[2026-03-10T09:09:31.954+0000] {manager.py:737} INFO - Searching for files in /opt/airflow/dags
+[2026-03-10T09:09:31.962+0000] {manager.py:740} INFO - There are 0 files in /opt/airflow/dags
+[2026-03-10T09:14:32.665+0000] {manager.py:737} INFO - Searching for files in /opt/airflow/dags
+[2026-03-10T09:14:32.692+0000] {manager.py:740} INFO - There are 0 files in /opt/airflow/dags
+[2026-03-10T09:19:33.507+0000] {manager.py:737} INFO - Searching for files in /opt/airflow/dags
+[2026-03-10T09:19:33.533+0000] {manager.py:740} INFO - There are 0 files in /opt/airflow/dags
+[2026-03-10T09:24:33.653+0000] {manager.py:737} INFO - Searching for files in /opt/airflow/dags
+[2026-03-10T09:24:33.673+0000] {manager.py:740} INFO - There are 0 files in /opt/airflow/dags

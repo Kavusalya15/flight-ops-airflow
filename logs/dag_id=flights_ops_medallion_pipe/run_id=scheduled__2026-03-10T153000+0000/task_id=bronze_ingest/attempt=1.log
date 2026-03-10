@@ -1,0 +1,116 @@
+[2026-03-10T16:00:06.509+0000] {local_task_job_runner.py:120} INFO - ::group::Pre task execution logs
+[2026-03-10T16:00:06.582+0000] {taskinstance.py:2076} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: flights_ops_medallion_pipe.bronze_ingest scheduled__2026-03-10T15:30:00+00:00 [queued]>
+[2026-03-10T16:00:06.596+0000] {taskinstance.py:2076} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: flights_ops_medallion_pipe.bronze_ingest scheduled__2026-03-10T15:30:00+00:00 [queued]>
+[2026-03-10T16:00:06.598+0000] {taskinstance.py:2306} INFO - Starting attempt 1 of 1
+[2026-03-10T16:00:06.622+0000] {taskinstance.py:2330} INFO - Executing <Task(PythonOperator): bronze_ingest> on 2026-03-10 15:30:00+00:00
+[2026-03-10T16:00:06.633+0000] {standard_task_runner.py:64} INFO - Started process 426 to run task
+[2026-03-10T16:00:06.642+0000] {standard_task_runner.py:90} INFO - Running: ['airflow', 'tasks', 'run', '***_ops_medallion_pipe', 'bronze_ingest', 'scheduled__2026-03-10T15:30:00+00:00', '--job-id', '4', '--raw', '--subdir', 'DAGS_FOLDER/flight-pipeline.py', '--cfg-path', '/tmp/tmpwfcmqkwv']
+[2026-03-10T16:00:06.647+0000] {standard_task_runner.py:91} INFO - Job 4: Subtask bronze_ingest
+[2026-03-10T16:00:06.846+0000] {task_command.py:426} INFO - Running <TaskInstance: flights_ops_medallion_pipe.bronze_ingest scheduled__2026-03-10T15:30:00+00:00 [running]> on host feb2461e909f
+[2026-03-10T16:00:07.102+0000] {taskinstance.py:2648} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='airflow' AIRFLOW_CTX_DAG_ID='***_ops_medallion_pipe' AIRFLOW_CTX_TASK_ID='bronze_ingest' AIRFLOW_CTX_EXECUTION_DATE='2026-03-10T15:30:00+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='scheduled__2026-03-10T15:30:00+00:00'
+[2026-03-10T16:00:07.104+0000] {taskinstance.py:430} INFO - ::endgroup::
+[2026-03-10T16:00:11.222+0000] {taskinstance.py:441} INFO - ::group::Post task execution logs
+[2026-03-10T16:00:11.224+0000] {taskinstance.py:2905} ERROR - Task failed with exception
+Traceback (most recent call last):
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/models/taskinstance.py", line 465, in _execute_task
+    result = _execute_callable(context=context, **execute_callable_kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/models/taskinstance.py", line 432, in _execute_callable
+    return execute_callable(context=context, **execute_callable_kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/models/baseoperator.py", line 401, in wrapper
+    return func(self, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/operators/python.py", line 235, in execute
+    return_value = self.execute_callable()
+                   ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/operators/python.py", line 252, in execute_callable
+    return self.python_callable(*self.op_args, **self.op_kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/airflow/scripts/bronze_ingest.py", line 16, in run_bronze_ingestion
+    Path = Path(f"/opt/airflow/data/bronze/flights_{timestamp}.json")
+           ^^^^
+UnboundLocalError: cannot access local variable 'Path' where it is not associated with a value
+[2026-03-10T16:00:11.283+0000] {taskinstance.py:1206} INFO - Marking task as FAILED. dag_id=***_ops_medallion_pipe, task_id=bronze_ingest, run_id=scheduled__2026-03-10T15:30:00+00:00, execution_date=20260310T153000, start_date=20260310T160006, end_date=20260310T160011
+[2026-03-10T16:00:11.321+0000] {standard_task_runner.py:110} ERROR - Failed to execute job 4 for task bronze_ingest (cannot access local variable 'Path' where it is not associated with a value; 426)
+[2026-03-10T16:00:11.350+0000] {local_task_job_runner.py:243} INFO - Task exited with return code 1
+[2026-03-10T16:00:11.410+0000] {taskinstance.py:3503} INFO - 0 downstream tasks scheduled from follow-on schedule check
+[2026-03-10T16:00:11.417+0000] {local_task_job_runner.py:222} INFO - ::endgroup::
+[2026-03-10T16:05:46.404+0000] {local_task_job_runner.py:120} INFO - ::group::Pre task execution logs
+[2026-03-10T16:05:46.459+0000] {taskinstance.py:2076} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: flights_ops_medallion_pipe.bronze_ingest scheduled__2026-03-10T15:30:00+00:00 [queued]>
+[2026-03-10T16:05:46.478+0000] {taskinstance.py:2076} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: flights_ops_medallion_pipe.bronze_ingest scheduled__2026-03-10T15:30:00+00:00 [queued]>
+[2026-03-10T16:05:46.480+0000] {taskinstance.py:2306} INFO - Starting attempt 1 of 1
+[2026-03-10T16:05:46.509+0000] {taskinstance.py:2330} INFO - Executing <Task(PythonOperator): bronze_ingest> on 2026-03-10 15:30:00+00:00
+[2026-03-10T16:05:46.523+0000] {standard_task_runner.py:64} INFO - Started process 464 to run task
+[2026-03-10T16:05:46.529+0000] {standard_task_runner.py:90} INFO - Running: ['airflow', 'tasks', 'run', '***_ops_medallion_pipe', 'bronze_ingest', 'scheduled__2026-03-10T15:30:00+00:00', '--job-id', '7', '--raw', '--subdir', 'DAGS_FOLDER/flight-pipeline.py', '--cfg-path', '/tmp/tmpecdsq42r']
+[2026-03-10T16:05:46.537+0000] {standard_task_runner.py:91} INFO - Job 7: Subtask bronze_ingest
+[2026-03-10T16:05:46.889+0000] {task_command.py:426} INFO - Running <TaskInstance: flights_ops_medallion_pipe.bronze_ingest scheduled__2026-03-10T15:30:00+00:00 [running]> on host feb2461e909f
+[2026-03-10T16:05:47.230+0000] {taskinstance.py:2648} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='airflow' AIRFLOW_CTX_DAG_ID='***_ops_medallion_pipe' AIRFLOW_CTX_TASK_ID='bronze_ingest' AIRFLOW_CTX_EXECUTION_DATE='2026-03-10T15:30:00+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='scheduled__2026-03-10T15:30:00+00:00'
+[2026-03-10T16:05:47.232+0000] {taskinstance.py:430} INFO - ::endgroup::
+[2026-03-10T16:05:49.320+0000] {taskinstance.py:441} INFO - ::group::Post task execution logs
+[2026-03-10T16:05:49.322+0000] {taskinstance.py:2905} ERROR - Task failed with exception
+Traceback (most recent call last):
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/models/taskinstance.py", line 465, in _execute_task
+    result = _execute_callable(context=context, **execute_callable_kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/models/taskinstance.py", line 432, in _execute_callable
+    return execute_callable(context=context, **execute_callable_kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/models/baseoperator.py", line 401, in wrapper
+    return func(self, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/operators/python.py", line 235, in execute
+    return_value = self.execute_callable()
+                   ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/operators/python.py", line 252, in execute_callable
+    return self.python_callable(*self.op_args, **self.op_kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/airflow/scripts/bronze_ingest.py", line 18, in run_bronze_ingestion
+    with open(path,"W") as f:
+         ^^^^^^^^^^^^^^
+ValueError: invalid mode: 'W'
+[2026-03-10T16:05:49.345+0000] {taskinstance.py:1206} INFO - Marking task as FAILED. dag_id=***_ops_medallion_pipe, task_id=bronze_ingest, run_id=scheduled__2026-03-10T15:30:00+00:00, execution_date=20260310T153000, start_date=20260310T160546, end_date=20260310T160549
+[2026-03-10T16:05:49.370+0000] {standard_task_runner.py:110} ERROR - Failed to execute job 7 for task bronze_ingest (invalid mode: 'W'; 464)
+[2026-03-10T16:05:49.410+0000] {local_task_job_runner.py:243} INFO - Task exited with return code 1
+[2026-03-10T16:05:49.477+0000] {taskinstance.py:3503} INFO - 0 downstream tasks scheduled from follow-on schedule check
+[2026-03-10T16:05:49.489+0000] {local_task_job_runner.py:222} INFO - ::endgroup::
+[2026-03-10T16:11:07.833+0000] {local_task_job_runner.py:120} INFO - ::group::Pre task execution logs
+[2026-03-10T16:11:07.892+0000] {taskinstance.py:2076} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: flights_ops_medallion_pipe.bronze_ingest scheduled__2026-03-10T15:30:00+00:00 [queued]>
+[2026-03-10T16:11:07.906+0000] {taskinstance.py:2076} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: flights_ops_medallion_pipe.bronze_ingest scheduled__2026-03-10T15:30:00+00:00 [queued]>
+[2026-03-10T16:11:07.907+0000] {taskinstance.py:2306} INFO - Starting attempt 1 of 1
+[2026-03-10T16:11:07.933+0000] {taskinstance.py:2330} INFO - Executing <Task(PythonOperator): bronze_ingest> on 2026-03-10 15:30:00+00:00
+[2026-03-10T16:11:07.948+0000] {standard_task_runner.py:64} INFO - Started process 519 to run task
+[2026-03-10T16:11:07.956+0000] {standard_task_runner.py:90} INFO - Running: ['airflow', 'tasks', 'run', '***_ops_medallion_pipe', 'bronze_ingest', 'scheduled__2026-03-10T15:30:00+00:00', '--job-id', '12', '--raw', '--subdir', 'DAGS_FOLDER/flight-pipeline.py', '--cfg-path', '/tmp/tmpgszandy0']
+[2026-03-10T16:11:07.962+0000] {standard_task_runner.py:91} INFO - Job 12: Subtask bronze_ingest
+[2026-03-10T16:11:08.271+0000] {task_command.py:426} INFO - Running <TaskInstance: flights_ops_medallion_pipe.bronze_ingest scheduled__2026-03-10T15:30:00+00:00 [running]> on host feb2461e909f
+[2026-03-10T16:11:08.796+0000] {taskinstance.py:2648} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='airflow' AIRFLOW_CTX_DAG_ID='***_ops_medallion_pipe' AIRFLOW_CTX_TASK_ID='bronze_ingest' AIRFLOW_CTX_EXECUTION_DATE='2026-03-10T15:30:00+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='scheduled__2026-03-10T15:30:00+00:00'
+[2026-03-10T16:11:08.800+0000] {taskinstance.py:430} INFO - ::endgroup::
+[2026-03-10T16:11:12.833+0000] {taskinstance.py:441} INFO - ::group::Post task execution logs
+[2026-03-10T16:11:12.837+0000] {taskinstance.py:2905} ERROR - Task failed with exception
+Traceback (most recent call last):
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/models/taskinstance.py", line 465, in _execute_task
+    result = _execute_callable(context=context, **execute_callable_kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/models/taskinstance.py", line 432, in _execute_callable
+    return execute_callable(context=context, **execute_callable_kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/models/baseoperator.py", line 401, in wrapper
+    return func(self, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/operators/python.py", line 235, in execute
+    return_value = self.execute_callable()
+                   ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/operators/python.py", line 252, in execute_callable
+    return self.python_callable(*self.op_args, **self.op_kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/airflow/scripts/bronze_ingest.py", line 21, in run_bronze_ingestion
+    context["ti"].xcom_push(key="bronze_file",values=str(path))
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/utils/session.py", line 79, in wrapper
+    return func(*args, session=session, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: TaskInstance.xcom_push() got an unexpected keyword argument 'values'
+[2026-03-10T16:11:12.884+0000] {taskinstance.py:1206} INFO - Marking task as FAILED. dag_id=***_ops_medallion_pipe, task_id=bronze_ingest, run_id=scheduled__2026-03-10T15:30:00+00:00, execution_date=20260310T153000, start_date=20260310T161107, end_date=20260310T161112
+[2026-03-10T16:11:12.924+0000] {standard_task_runner.py:110} ERROR - Failed to execute job 12 for task bronze_ingest (TaskInstance.xcom_push() got an unexpected keyword argument 'values'; 519)
+[2026-03-10T16:11:12.946+0000] {local_task_job_runner.py:243} INFO - Task exited with return code 1
+[2026-03-10T16:11:12.993+0000] {taskinstance.py:3503} INFO - 0 downstream tasks scheduled from follow-on schedule check
+[2026-03-10T16:11:12.997+0000] {local_task_job_runner.py:222} INFO - ::endgroup::
